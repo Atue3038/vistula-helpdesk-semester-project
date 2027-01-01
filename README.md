@@ -89,7 +89,11 @@ The tests cover create/read, update/filter, delete, invalid inputs, missing IDs,
 
 ## Demonstration screenshots
 
-Screenshots are to be captured from the running local application with fictional data; no mockups are included.
+Actual screenshots from Chrome on Windows using a local FastAPI server and fictional ticket data. The browser test successfully created three tickets, edited a status, filtered, searched, refreshed, deleted a ticket, and detected no JavaScript errors. Eight automated API tests passed on both Linux (Python 3.12) and Windows (Python 3.14).
+
+![Ticket dashboard](docs/dashboard.jpg)
+
+![Edit ticket dialog](docs/edit-ticket.jpg)
 
 
 
