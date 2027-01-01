@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helpdesk · Ticket Manager</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header><div class="brand"><span class="logo">H</span><div><strong>Helpdesk</strong><small>Ticket workspace</small></div></div><a href="/docs" target="_blank" rel="noopener">REST API docs ↗</a></header>
+  <main>
+    <div class="heading"><div><p class="eyebrow">SUPPORT DESK</p><h1>Incidents & requests</h1><p class="muted">Track support issues from report to resolution.</p></div><button id="new" type="button">+ New ticket</button></div>
+    <section class="summary" aria-label="Ticket totals">
+      <article><span>Total tickets</span><strong id="total">–</strong></article>
+      <article><span>Open</span><strong id="open">–</strong></article>
+      <article><span>In progress</span><strong id="progress">–</strong></article>
+      <article><span>Resolved</span><strong id="resolved">–</strong></article>
+    </section>
+    <section class="panel">
+      <div class="toolbar"><div><h2>All tickets</h2><p class="muted">Choose a ticket to edit its details or update its status.</p></div><div class="filters"><label>Search <input id="search" type="search" placeholder="Title or description"></label><label>Status <select id="filter"><option value="">All statuses</option><option>Open</option><option>In progress</option><option>Resolved</option></select></label></div></div>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Category</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody id="tickets"></tbody></table></div>
+      <p id="empty" hidden>No matching tickets. Create one to get started.</p>
+    </section>
+  </main>
+  <dialog id="dialog">
+    <form id="form"><h2 id="formTitle">New ticket</h2><p class="muted">Record the problem and its priority.</p>
+      <label>Title<input name="title" maxlength="100" required placeholder="e.g. VPN does not connect"></label>
+      <label>Description<textarea name="description" rows="4" maxlength="1000" required placeholder="Describe the issue and any troubleshooting."></textarea></label>
+      <div class="form-grid">
+        <label>Category<select name="category"><option>Network</option><option>Accounts</option><option>Hardware</option><option>Software</option><option selected>Other</option></select></label>
+        <label>Priority<select name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+        <label>Status<select name="status"><option>Open</option><option>In progress</option><option>Resolved</option></select></label>
+      </div>
+      <p id="formError" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancel">Cancel</button><button type="submit" id="save">Save ticket</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
